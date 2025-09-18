@@ -1,0 +1,5 @@
+{
+  "name": "React Firebase Starter",
+  "description": "A starter template for React applications featuring user authentication and database integration with Google Cloud's Firebase.",
+  "requestFramePermissions": []
+}

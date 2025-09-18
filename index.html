@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Firebase Starter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              cyan: {
+                '400': '#22d3ee',
+                '500': '#06b6d4',
+              },
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            keyframes: {
+              'background-pan': {
+                '0%': { backgroundPosition: '0% 50%' },
+                '100%': { backgroundPosition: '100% 50%' },
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              }
+            },
+            animation: {
+              'background-pan': 'background-pan 3s linear infinite alternate',
+              'float-slow': 'float 8s ease-in-out infinite',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      #background-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+      .dark #background-animation .shape {
+        background: radial-gradient(circle, rgba(124, 58, 237, 0.1), rgba(124, 58, 237, 0) 60%);
+      }
+      .light #background-animation .shape {
+        background: radial-gradient(circle, rgba(124, 58, 237, 0.05), rgba(124, 58, 237, 0) 60%);
+      }
+      .shape1 {
+        width: 400px;
+        height: 400px;
+        top: 10vh;
+        left: 10vw;
+        animation: float 10s ease-in-out infinite alternate;
+      }
+      .shape2 {
+        width: 300px;
+        height: 300px;
+        bottom: 5vh;
+        right: 15vw;
+        animation: float 12s ease-in-out infinite alternate;
+      }
+      .dark .shape2 {
+        background: radial-gradient(circle, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0) 60%);
+      }
+      .light .shape2 {
+        background: radial-gradient(circle, rgba(6, 182, 212, 0.05), rgba(6, 182, 212, 0) 60%);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "firebase/app": "https://esm.sh/firebase@10.12.2/app",
+    "firebase/auth": "https://esm.sh/firebase@10.12.2/auth",
+    "firebase/firestore": "https://esm.sh/firebase@10.12.2/firestore",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.24.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.2.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 dark:bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black transition-colors duration-300">
+    <div id="background-animation">
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
